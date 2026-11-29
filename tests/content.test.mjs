@@ -14,8 +14,31 @@ const compiled = await build({
 });
 const { default: PortfolioContent } = await import(`data:text/javascript;base64,${Buffer.from(compiled.outputFiles[0].text).toString("base64")}`);
 
-test("every section preserves the previously deployed text and markup", () => {
-  for (const [section, html] of Object.entries(baseline)) {
-    assert.equal(renderToStaticMarkup(React.createElement(PortfolioContent, { section })), html, section);
+const render = (section) => renderToStaticMarkup(React.createElement(PortfolioContent, { section }));
+
+test("unchanged sections preserve the previously deployed text and markup", () => {
+  for (const section of ["PROFILE", "SKILL SET"]) {
+    assert.equal(render(section), baseline[section], section);
   }
+});
+
+test("timeline retains previous entries and adds the requested end date and employer", () => {
+  const html = render("TIMELINE");
+  for (const [, text] of baseline.TIMELINE.matchAll(/>([^<>]+)</g)) {
+    assert.ok(html.includes(`>${text}<`), text);
+  }
+  assert.match(html, /2025\.06\.[\s\S]*~ 2026\.01\.[\s\S]*프리랜스 및 개인 개발[\s\S]*2026\.02\.[\s\S]*일본 \(주\) 라이트코드 입사/);
+});
+
+test("project and contact provide the service and mail links", () => {
+  const project = render("PROJECT");
+  const contact = render("CONTACT");
+  assert.ok(project.includes('href="https://drawstates.win/ko/calculator/"'));
+  assert.ok(project.includes("개인 개발 서비스"));
+  assert.ok(project.includes("DrawState · 초동 확률 계산기"));
+  assert.ok(contact.includes('href="mailto:oomooru.dev@gmail.com"'));
+  assert.ok(contact.includes("<svg"));
+  assert.ok(contact.includes(">oomooru.dev@gmail.com</span>"));
+  assert.ok(!project.includes("임시 텍스트"));
+  assert.ok(!contact.includes("임시 텍스트"));
 });

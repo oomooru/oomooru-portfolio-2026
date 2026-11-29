@@ -1,4 +1,4 @@
-// Recovered from the last deployed Pages build (d689154). Preserve its copy and markup.
+// Original content recovered from Pages build d689154; subsequent edits are intentional.
 type Section = "PROFILE" | "SKILL SET" | "TIMELINE" | "PROJECT" | "CONTACT";
 
 export default function PortfolioContent({ section }: { section: Section }) {
@@ -303,6 +303,9 @@ export default function PortfolioContent({ section }: { section: Section }) {
               <div className="text-black font-black text-sm">
                 {"2025.06."}
               </div>
+              <div className="text-black font-medium text-xs">
+                {"~ 2026.01."}
+              </div>
             </div>
           </span>
           <div className="space-y-2 pt-1">
@@ -324,6 +327,16 @@ export default function PortfolioContent({ section }: { section: Section }) {
               </div>
             </div>
           </div>
+          <span className="flex items-center justify-end">
+            <div className="flex bg-white text-black font-black px-2 py-1 rounded-md text-sm mt-1 text-right">
+              {"2026.02."}
+            </div>
+          </span>
+          <div className="space-y-2 pt-1">
+            <div>
+              <span className="text-lg font-bold">일본 (주) 라이트코드 입사</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -333,9 +346,17 @@ export default function PortfolioContent({ section }: { section: Section }) {
       <h2 className="text-3xl font-bold mb-4 uppercase tracking-widest">
         {"PROJECT"}
       </h2>
-      <p className="text-gray-300">
-        {"임시 텍스트입니다. 포트폴리오 제작 중."}
-      </p>
+      <article className="space-y-4">
+        <span className="inline-block bg-white text-black font-bold px-2 py-1 rounded-md text-sm">개인 개발 서비스</span>
+        <h3 className="text-xl font-bold">DrawState · 초동 확률 계산기</h3>
+        <p className="text-gray-300 leading-relaxed">
+          트레이딩 카드 게임의 덱 구성과 첫 패 조건을 바탕으로 초동 성공 확률을 계산하는 웹 서비스입니다.
+          단순 확률 계산부터 멀리건·드로우·서치 등 실제 플레이 흐름을 반영한 고급 계산까지 지원합니다.
+        </p>
+        <a href="https://drawstates.win/ko/calculator/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4 text-gray-300 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+          DrawState 사용해 보기
+        </a>
+      </article>
     </div>
   );
   if (section === "CONTACT") return (
@@ -343,9 +364,14 @@ export default function PortfolioContent({ section }: { section: Section }) {
       <h2 className="text-3xl font-bold mb-4 uppercase tracking-widest">
         {"CONTACT"}
       </h2>
-      <p className="text-gray-300">
-        {"임시 텍스트입니다. 포트폴리오 제작 중."}
-      </p>
+      <a href="mailto:oomooru.dev@gmail.com" className="inline-flex min-h-11 max-w-full items-center gap-3 text-gray-300 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="m3 7 9 6 9-6" />
+        </svg>
+        <span aria-hidden="true" className="text-white/40">|</span>
+        <span className="min-w-0 break-all">oomooru.dev@gmail.com</span>
+      </a>
     </div>
   );
   return null;

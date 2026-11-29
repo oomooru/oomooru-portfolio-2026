@@ -1,7 +1,10 @@
 // Original content recovered from Pages build d689154; subsequent edits are intentional.
+import { translate } from "./localization";
+import type { Locale, TranslationKey } from "./localization";
 type Section = "PROFILE" | "SKILL SET" | "TIMELINE" | "PROJECT" | "CONTACT";
 
-export default function PortfolioContent({ section }: { section: Section }) {
+export default function PortfolioContent({ section, locale = "ko" }: { section: Section; locale?: Locale }) {
+  const t = (key: TranslationKey) => <span data-localized="" data-reading-anchor="">{translate(locale, key)}</span>;
   if (section === "PROFILE") return (
     <div className="w-full max-w-md">
       <h2 className="text-3xl font-bold mb-4 uppercase tracking-widest">
@@ -16,9 +19,9 @@ export default function PortfolioContent({ section }: { section: Section }) {
           </span>
           <div className="pt-1">
             <span className="text-lg font-bold">
-              {"윤종운"}
+              {t("윤종운")}
             </span>
-            <span className="ml-2 text-sm text-gray-400 font-light">
+            <span hidden={locale === "en"} className="ml-2 text-sm text-gray-400 font-light">
               {"Jongwoon Yoon"}
             </span>
           </div>
@@ -30,63 +33,63 @@ export default function PortfolioContent({ section }: { section: Section }) {
           <div className="space-y-2 pt-1">
             <div>
               <div>
-                <span className="text-lg font-bold">게임 프로그래머</span>
-                <span className="ml-2 text-sm text-gray-400 font-light">Game Programmer</span>
-              </div>
-              <span className="text-sm text-gray-400 font-light">
-                일본 (주) 라이트코드 | 2026.02. ~ 현재
-              </span>
-            </div>
-            <div>
-              <div>
                 <span className="text-lg font-bold">
-                  {"게임 프로그래머"}
+                  {t("게임 프로그래머")}
                 </span>
-                <span className="ml-2 text-sm text-gray-400 font-light">
+                <span hidden={locale === "en"} className="ml-2 text-sm text-gray-400 font-light">
                   {"Game Programmer"}
                 </span>
               </div>
               <span className="text-sm text-gray-400 font-light">
-                {"일본 (주) CyberAgent | 총 3년 6개월"}
+                {t("일본 (주) CyberAgent | 총 3년 6개월")}
               </span>
             </div>
             <div>
               <div>
                 <span className="text-lg font-bold">
-                  {"게임 기획자"}
+                  {t("게임 기획자")}
                 </span>
-                <span className="ml-2 text-sm text-gray-400 font-light">
+                <span hidden={locale === "en"} className="ml-2 text-sm text-gray-400 font-light">
                   {"Game Designer"}
                 </span>
               </div>
               <span className="text-sm text-gray-400 font-light">
-                {"일본 (주) CyberAgent | 총 10개월"}
+                {t("일본 (주) CyberAgent | 총 10개월")}
               </span>
             </div>
             <div>
               <div>
                 <span className="text-lg font-bold">
-                  {"시스템 개발 및 디자인"}
+                  {t("시스템 개발 및 디자인")}
                 </span>
-                <span className="ml-2 text-sm text-gray-400 font-light">
+                <span hidden={locale === "en"} className="ml-2 text-sm text-gray-400 font-light">
                   {"Engineer & Designer"}
                 </span>
               </div>
               <span className="text-sm text-gray-400 font-light">
-                {"한국 카드냥 | 총 3년"}
+                {t("한국 카드냥 | 총 3년")}
               </span>
             </div>
             <div>
               <div>
                 <span className="text-lg font-bold">
-                  {"프론트엔드 프리랜서"}
+                  {t("프론트엔드 프리랜서")}
                 </span>
-                <span className="ml-2 text-sm text-gray-400 font-light">
+                <span hidden={locale === "en"} className="ml-2 text-sm text-gray-400 font-light">
                   {"Front-end Freelancer"}
                 </span>
               </div>
               <span className="text-sm text-gray-400 font-light">
-                {"프리랜서 | 2025.06. ~ 2026.01."}
+                {t("프리랜서 | 총 6개월")}
+              </span>
+            </div>
+            <div>
+              <div>
+                <span className="text-lg font-bold">{t("게임 프로그래머")}</span>
+                <span hidden={locale === "en"} className="ml-2 text-sm text-gray-400 font-light">Game Programmer</span>
+              </div>
+              <span className="text-sm text-gray-400 font-light">
+                {t("일본 (주) 라이트코드 | 2026.02. ~ 현재")}
               </span>
             </div>
           </div>
@@ -197,7 +200,7 @@ export default function PortfolioContent({ section }: { section: Section }) {
           <div className="pt-1">
             <div>
               <span className="text-lg font-bold">
-                {"서울 고등학교 졸업"}
+                {t("서울 고등학교 졸업")}
               </span>
             </div>
           </div>
@@ -209,7 +212,7 @@ export default function PortfolioContent({ section }: { section: Section }) {
           <div className="space-y-2 pt-1">
             <div>
               <span className="text-lg font-bold">
-                {"일본 HAL도쿄 게임학부 게임기획학과 졸업"}
+                {t("일본 HAL도쿄 게임학부 게임기획학과 졸업")}
               </span>
             </div>
           </div>
@@ -221,7 +224,7 @@ export default function PortfolioContent({ section }: { section: Section }) {
           <div className="space-y-2 pt-1">
             <div>
               <span className="text-lg font-bold">
-                {"일본 (주) 사이버에이전트 입사"}
+                {t("일본 (주) 사이버에이전트 입사")}
               </span>
             </div>
           </div>
@@ -239,22 +242,22 @@ export default function PortfolioContent({ section }: { section: Section }) {
             <div>
               <div>
                 <span className="text-lg font-bold">
-                  {"일본 (주) 사이버에이전트 자회사 GCrest"}
+                  {t("일본 (주) 사이버에이전트 자회사 GCrest")}
                 </span>
               </div>
               <div>
                 <span className="text-sm text-gray-400 font-light">
-                  {"호시나리 에코즈 | Unity | 아웃게임 클라이언트"}
+                  {t("호시나리 에코즈 | Unity | 아웃게임 클라이언트")}
                 </span>
               </div>
               <div>
                 <span className="text-sm text-gray-400 font-light">
-                  {"호시나리 에코즈 Offline | Unity | 아웃게임 클라이언트"}
+                  {t("호시나리 에코즈 Offline | Unity | 아웃게임 클라이언트")}
                 </span>
               </div>
               <div>
                 <span className="text-sm text-gray-400 font-light">
-                  {"꿈장인과 잊지 못할 검은 요정 | Unity | 아웃게임 클라이언트"}
+                  {t("꿈장인과 잊지 못할 검은 요정 | Unity | 아웃게임 클라이언트")}
                 </span>
               </div>
             </div>
@@ -273,12 +276,12 @@ export default function PortfolioContent({ section }: { section: Section }) {
             <div>
               <div>
                 <span className="text-lg font-bold">
-                  {"일본 (주) 사이버에이전트 자회사 QualiArts"}
+                  {t("일본 (주) 사이버에이전트 자회사 QualiArts")}
                 </span>
               </div>
               <div>
                 <span className="text-sm text-gray-400 font-light">
-                  {"학원 아이돌마스터 | Unity | 게임 기획자 (UI/콘텐츠)"}
+                  {t("학원 아이돌마스터 | Unity | 게임 기획자 (UI/콘텐츠)")}
                 </span>
               </div>
             </div>
@@ -297,12 +300,12 @@ export default function PortfolioContent({ section }: { section: Section }) {
             <div>
               <div>
                 <span className="text-lg font-bold">
-                  {"트레이딩 카드 게임샵 카드냥"}
+                  {t("트레이딩 카드 게임샵 카드냥")}
                 </span>
               </div>
               <div>
                 <span className="text-sm text-gray-400 font-light">
-                  {"웹 디자인 / 시스템 개발 | Adobe CC / Google Apps Script"}
+                  {t("웹 디자인 / 시스템 개발 | Adobe CC / Google Apps Script")}
                 </span>
               </div>
             </div>
@@ -321,22 +324,22 @@ export default function PortfolioContent({ section }: { section: Section }) {
             <div>
               <div>
                 <span className="text-lg font-bold">
-                  {"프리랜스 및 개인 개발"}
+                  {t("프리랜스 및 개인 개발")}
                 </span>
               </div>
               <div>
                 <span className="text-sm text-gray-400 font-light">
-                  {"Minty Board | ReactNative | 개인 개발"}
+                  {t("Minty Board | ReactNative | 개인 개발")}
                 </span>
               </div>
               <div>
                 <span className="text-sm text-gray-400 font-light">
-                  {"2026 Portfolio | React | 개인 개발"}
+                  {t("2026 Portfolio | React | 개인 개발")}
                 </span>
               </div>
               <div>
                 <span className="text-sm text-gray-400 font-light">
-                  {"스타라이트 TCG 인터렉티브 튜토리얼 | Unity"}
+                  {t("스타라이트 TCG 인터렉티브 튜토리얼 | Unity")}
                 </span>
               </div>
             </div>
@@ -348,7 +351,7 @@ export default function PortfolioContent({ section }: { section: Section }) {
           </span>
           <div className="space-y-2 pt-1">
             <div>
-              <span className="text-lg font-bold">일본 (주) 라이트코드 입사</span>
+              <span className="text-lg font-bold">{t("일본 (주) 라이트코드 입사")}</span>
             </div>
           </div>
         </div>
@@ -361,14 +364,13 @@ export default function PortfolioContent({ section }: { section: Section }) {
         {"PROJECT"}
       </h2>
       <article className="space-y-4">
-        <span className="inline-block bg-white text-black font-bold px-2 py-1 rounded-md text-sm">개인 개발 서비스</span>
-        <h3 className="text-xl font-bold">DrawState · 초동 확률 계산기</h3>
+        <span className="inline-block bg-white text-black font-bold px-2 py-1 rounded-md text-sm">{t("개인 개발 서비스")}</span>
+        <h3 className="text-xl font-bold">{t("DrawState · 초동 확률 계산기")}</h3>
         <p className="text-gray-300 leading-relaxed">
-          트레이딩 카드 게임의 덱 구성과 첫 패 조건을 바탕으로 초동 성공 확률을 계산하는 웹 서비스입니다.
-          단순 확률 계산부터 멀리건·드로우·서치 등 실제 플레이 흐름을 반영한 고급 계산까지 지원합니다.
+          {t("projectDescription")}
         </p>
         <a href="https://drawstates.win/ko/calculator/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4 text-gray-300 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-          DrawState 사용해 보기
+          {t("DrawState 사용해 보기")}
         </a>
       </article>
     </div>

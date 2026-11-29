@@ -12,3 +12,28 @@ body {
   margin: 0;
   overscroll-behavior-y: none;
 }
+
+/* Keep manual reading-position compensation in charge during translation. */
+.portfolio-content {
+  overflow-anchor: none;
+}
+
+[data-localized] {
+  opacity: 1;
+  transition: opacity 160ms ease-out;
+}
+
+.locale-fading [data-localized] {
+  opacity: 0;
+  transition-duration: 120ms;
+}
+
+:lang(ja) {
+  font-family: "Noto Sans KR", "Yu Gothic", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-localized], .locale-fading [data-localized] {
+    transition: none;
+  }
+}

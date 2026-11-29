@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from "react";
 import Background from "./Background";
 import { useAnimatedText } from "./useAnimatedText";
 import PortfolioContent from "./PortfolioContent";
+import { useLocale } from "./useLocale";
+import { LANGUAGE_NAMES, nextLocale } from "./localization";
 
 type Section = "PROFILE" | "SKILL SET" | "TIMELINE" | "PROJECT" | "CONTACT";
 const SECTIONS: Section[] = [
@@ -13,6 +15,7 @@ const SECTIONS: Section[] = [
 ];
 
 export default function App() {
+  const { locale, fading, switching, contentRef, cycleLanguage, languageName } = useLocale();
   const [activeSection, setActiveSection] = useState<Section>("PROFILE");
   const sectionRefs = useRef(new Map<Section, HTMLElement | null>());
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -61,14 +64,14 @@ export default function App() {
   return (
     <div className="bg-white text-black min-h-screen font-sans select-none">
       <header className="fixed top-10 left-1/2 -translate-x-1/2 w-[95%] max-w-full z-50 transition-colors duration-500">
-        <nav className={`flex justify-between items-center backdrop-blur-md rounded-full pb-5 pt-4 pl-8 pr-8 transition-all duration-500 ${isLightMode ? "bg-white/50 border border-black/20" : "bg-black/10 border border-white/50"}`}>
+        <nav className={`flex justify-between gap-4 items-center backdrop-blur-md rounded-full pb-5 pt-4 px-5 sm:px-8 transition-all duration-500 ${isLightMode ? "bg-white/50 border border-black/20" : "bg-black/10 border border-white/50"}`}>
           <a
             href="#"
             className={`flex items-center font-bold text-xl tracking-wider transition-colors duration-500 ${isLightMode ? "text-black" : "text-white"}`}
           >
             OOMOORU
           </a>
-          <ul className="hidden md:flex items-center space-x-6">
+          <ul className="hidden xl:flex items-center space-x-6">
             {SECTIONS.map((section) => (
               <li key={section}>
                 <a
@@ -84,6 +87,13 @@ export default function App() {
               </li>
             ))}
           </ul>
+          <button type="button" onClick={cycleLanguage} aria-disabled={switching}
+            aria-label={`Language: ${languageName}. Switch to ${LANGUAGE_NAMES[nextLocale(locale)]}`}
+            title={`한국어 → 日本語 → English`}
+            className={`language-button w-28 shrink-0 min-h-11 rounded-full border px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-4 ${isLightMode ? "text-black border-black/30 hover:bg-black/5" : "text-white border-white/40 hover:bg-white/10"}`}>
+            <span lang={locale}>{languageName}</span>
+          </button>
+          <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">Language: {languageName}</span>
         </nav>
       </header>
 
@@ -112,7 +122,7 @@ export default function App() {
       </div>
 
 
-      <main className="relative z-30 text-white">
+      <main ref={contentRef} className={`portfolio-content relative z-30 text-white ${fading ? "locale-fading" : ""}`}>
         <div className="flex">
           <div className="w-1/2 hidden lg:block"></div>
           <div className="w-full lg:w-1/2">
@@ -125,7 +135,7 @@ export default function App() {
                 }}
                 className="min-h-screen flex items-center justify-center p-8 lg:p-16"
               >
-                <PortfolioContent section={id} />
+                <PortfolioContent section={id} locale={locale} />
               </section>
             ))}
           </div>

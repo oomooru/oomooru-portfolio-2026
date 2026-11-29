@@ -4,4 +4,11 @@
 
 :root {
   --font-sans: "Noto Sans KR", sans-serif;
+  background: #000;
+  overscroll-behavior-y: none;
+}
+
+body {
+  margin: 0;
+  overscroll-behavior-y: none;
 }

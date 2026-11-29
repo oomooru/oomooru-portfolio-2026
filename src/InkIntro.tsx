@@ -4,15 +4,13 @@ import { inkPath, inkSize } from "./inkMath";
 export default function InkIntro() {
   const stageRef = useRef<HTMLDivElement>(null);
   const blobRef = useRef<SVGPathElement>(null);
-  const threadRef = useRef<SVGPathElement>(null);
   const rippleRef = useRef<SVGCircleElement>(null);
 
   useEffect(() => {
     const stage = stageRef.current;
     const blob = blobRef.current;
-    const thread = threadRef.current;
     const ripple = rippleRef.current;
-    if (!stage || !blob || !thread || !ripple) return;
+    if (!stage || !blob || !ripple) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let width = stage.clientWidth;
     let height = stage.clientHeight;
@@ -55,17 +53,6 @@ export default function InkIntro() {
       const r = radius * ((arrival - 1) * (1 - growth) + 1) * breath;
       const wobble = quiet ? 0 : (0.012 + Math.sin(growth * Math.PI) * 0.045) * (1 - growth);
       blob.setAttribute("d", inkPath(x, y, r, time, wobble, quiet ? 0 : stretch * (1 - growth), direction));
-
-      // A short filament stretches toward the pointer and disappears on separation.
-      const gap = Math.hypot(pointerX - x, pointerY - y) - r;
-      const threadOpacity = influence * Math.max(0, Math.min(gap / 18, 1)) * Math.max(0, 1 - gap / 110);
-      if (threadOpacity > 0.01) {
-        const a = Math.atan2(pointerY - y, pointerX - x);
-        const sx = x + Math.cos(a) * r * 0.96;
-        const sy = y + Math.sin(a) * r * 0.96;
-        thread.setAttribute("d", `M ${sx} ${sy} Q ${(sx + pointerX) / 2 - dy * 0.08} ${(sy + pointerY) / 2 + dx * 0.08} ${pointerX} ${pointerY}`);
-      }
-      thread.style.opacity = String(threadOpacity * 0.65);
 
       const rippleLife = (now - rippleStart) / 850;
       const rippling = !quiet && rippleLife >= 0 && rippleLife < 1 && progress > 0.05;
@@ -136,7 +123,6 @@ export default function InkIntro() {
       <div ref={stageRef} className="ink-stage h-screen w-full sticky top-0 overflow-hidden" aria-hidden="true">
         <svg className="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
           <path ref={blobRef} fill="black" />
-          <path ref={threadRef} fill="none" stroke="black" strokeWidth="1" strokeLinecap="round" opacity="0" />
           <circle ref={rippleRef} fill="none" stroke="white" strokeWidth="1" opacity="0" />
         </svg>
       </div>

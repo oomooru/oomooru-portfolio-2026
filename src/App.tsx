@@ -4,6 +4,7 @@ import { useAnimatedText } from "./useAnimatedText";
 import PortfolioContent from "./PortfolioContent";
 import { useLocale } from "./useLocale";
 import { LANGUAGE_NAMES, nextLocale } from "./localization";
+import InkIntro from "./InkIntro";
 
 type Section = "PROFILE" | "SKILL SET" | "TIMELINE" | "PROJECT" | "CONTACT";
 const SECTIONS: Section[] = [
@@ -97,11 +98,7 @@ export default function App() {
         </nav>
       </header>
 
-      <div className="h-[150vh] w-full relative">
-        <div className="h-screen w-full flex items-center justify-center sticky top-0 overflow-hidden">
-          <div className="bg-black rounded-full absolute" style={{ width: "5vw", height: "5vw", minWidth: "50px", minHeight: "50px", transform: `scale(${1 + scrollProgress * 150})` }} />
-        </div>
-      </div>
+      <InkIntro />
 
       <div className="relative z-20 bg-black -mt-[30vh]">
       <Background isLightMode={isLightMode} showParticles={scrollProgress > 0.3} />

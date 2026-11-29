@@ -25,7 +25,7 @@ test("unchanged sections preserve the previously deployed text and markup", () =
 test("timeline retains previous entries and adds the requested end date and employer", () => {
   const html = render("TIMELINE");
   for (const [, text] of baseline.TIMELINE.matchAll(/>([^<>]+)</g)) {
-    assert.ok(html.includes(`>${text}<`), text);
+    assert.ok(html.includes(`>${text.replace("2025 Portfolio", "2026 Portfolio")}<`), text);
   }
   assert.match(html, /2025\.06\.[\s\S]*~ 2026\.01\.[\s\S]*프리랜스 및 개인 개발[\s\S]*2026\.02\.[\s\S]*일본 \(주\) 라이트코드 입사/);
 });

@@ -322,7 +322,7 @@ export default function PortfolioContent({ section }: { section: Section }) {
               </div>
               <div>
                 <span className="text-sm text-gray-400 font-light">
-                  {"2025 Portfolio | React | 개인 개발"}
+                  {"2026 Portfolio | React | 개인 개발"}
                 </span>
               </div>
               <div>

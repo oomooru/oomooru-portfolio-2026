@@ -325,6 +325,11 @@ export default function PortfolioContent({ section }: { section: Section }) {
                   {"2025 Portfolio | React | 개인 개발"}
                 </span>
               </div>
+              <div>
+                <span className="text-sm text-gray-400 font-light">
+                  {"스타라이트 TCG 인터렉티브 튜토리얼 | Unity"}
+                </span>
+              </div>
             </div>
           </div>
           <span className="flex items-center justify-end">

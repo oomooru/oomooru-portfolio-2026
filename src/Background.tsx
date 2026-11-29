@@ -3,7 +3,7 @@ import { clampScroll, CONNECT_DISTANCE, particleCount, PARTICLE_RADIUS, wrap } f
 
 type Particle = { x: number; y: number; vx: number; vy: number; depth: number };
 
-export default function Background() {
+export default function Background({ isLightMode, showParticles }: { isLightMode: boolean; showParticles: boolean }) {
   const particleRef = useRef<HTMLCanvasElement>(null);
   const waveRef = useRef<HTMLCanvasElement>(null);
 
@@ -152,7 +152,7 @@ export default function Background() {
   }, []);
 
   return <>
-    <canvas ref={particleRef} aria-hidden="true" className="fixed inset-0 w-full h-full z-0 pointer-events-none" />
-    <canvas ref={waveRef} aria-hidden="true" className="fixed bottom-0 left-0 w-full h-[200px] z-10 pointer-events-none" />
+    <canvas ref={particleRef} aria-hidden="true" className="fixed inset-0 w-full h-full z-30 pointer-events-none transition-opacity duration-500" style={{ opacity: showParticles ? 1 : 0 }} />
+    <canvas ref={waveRef} aria-hidden="true" className="fixed bottom-0 left-0 w-full h-[200px] z-10 pointer-events-none" style={{ filter: isLightMode ? "invert(1)" : undefined }} />
   </>;
 }

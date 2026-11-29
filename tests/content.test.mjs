@@ -17,9 +17,20 @@ const { default: PortfolioContent } = await import(`data:text/javascript;base64,
 const render = (section) => renderToStaticMarkup(React.createElement(PortfolioContent, { section }));
 
 test("unchanged sections preserve the previously deployed text and markup", () => {
-  for (const section of ["PROFILE", "SKILL SET"]) {
+  for (const section of ["SKILL SET"]) {
     assert.equal(render(section), baseline[section], section);
   }
+});
+
+test("profile shows current Lightcode employment and completed freelance dates", () => {
+  const html = render("PROFILE");
+  for (const [, text] of baseline.PROFILE.matchAll(/>([^<>]+)</g)) {
+    const expected = text.replace("프리랜서 | 현재", "프리랜서 | 2025.06. ~ 2026.01.");
+    assert.ok(html.includes(`>${expected}<`), text);
+  }
+  assert.ok(html.includes("일본 (주) 라이트코드 | 2026.02. ~ 현재"));
+  assert.match(html, /게임 프로그래머[\s\S]*Game Programmer[\s\S]*일본 \(주\) 라이트코드/);
+  assert.ok(!html.includes("프리랜서 | 현재"));
 });
 
 test("timeline retains previous entries and adds the requested end date and employer", () => {

@@ -30,6 +30,15 @@ export default function PortfolioContent({ section }: { section: Section }) {
           <div className="space-y-2 pt-1">
             <div>
               <div>
+                <span className="text-lg font-bold">게임 프로그래머</span>
+                <span className="ml-2 text-sm text-gray-400 font-light">Game Programmer</span>
+              </div>
+              <span className="text-sm text-gray-400 font-light">
+                일본 (주) 라이트코드 | 2026.02. ~ 현재
+              </span>
+            </div>
+            <div>
+              <div>
                 <span className="text-lg font-bold">
                   {"게임 프로그래머"}
                 </span>
@@ -77,7 +86,7 @@ export default function PortfolioContent({ section }: { section: Section }) {
                 </span>
               </div>
               <span className="text-sm text-gray-400 font-light">
-                {"프리랜서 | 현재"}
+                {"프리랜서 | 2025.06. ~ 2026.01."}
               </span>
             </div>
           </div>
